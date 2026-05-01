@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Добро пожаловать!</h1>
+
+    {% if current_user.is_authenticated %}
+        <p>Вы вошли как <strong>{{ current_user.id }}</strong>. Рады вас видеть снова!</p>
+        <p>Теперь вам доступна <a href="{{ url_for('secret') }}">секретная страница</a>.</p>
+    {% else %}
+        <p>Это главная страница нашего приложения. Здесь вы можете:</p>
+        <ul style="margin-top: 15px; margin-left: 20px;">
+            <li>Посетить страницу <a href="{{ url_for('visits') }}">счетчика посещений</a></li>
+            <li><a href="{{ url_for('login') }}">Войти</a> в систему, чтобы получить доступ к секретной странице</li>
+        </ul>
+        <p style="margin-top: 20px;">Для тестового входа используйте:</p>
+        <p>Логин: <strong>user</strong><br>Пароль: <strong>qwerty</strong></p>
+    {% endif %}
+{% endblock %}
